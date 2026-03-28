@@ -3,6 +3,7 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import 'express-async-errors';
+import bookRoutes from './routes/book.routes.js';
 
 const app = express();
 
@@ -18,6 +19,8 @@ app.get('/', (req: Request, res: Response) => {
     version: '1.0.0'
   });
 });
+
+app.use('/books', bookRoutes);
 
 app.use((req: Request, res: Response) => {
   res.status(404).json({ error: 'Route not found' });
