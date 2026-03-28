@@ -5,10 +5,12 @@ A robust RESTful API for managing a book collection, built with **Node.js**, **E
 ## 🚀 Features
 
 - **Standard CRUD Operations**: GET (all/one), POST, PUT, DELETE.
-- **Enterprise-Grade Validation**: Used **Zod** for request schema validation.
-- **Modern ORM**: Integrated **Prisma** for type-safe database access and migrations.
+- **Enterprise-Grade Validation**: Used **Zod** for request schema validation and automatic data transformation.
+- **Production-Ready Security**: Integrated **Helmet** for secure headers and **Rate Limiting** to prevent abuse.
+- **Data Model Integrity**: Implemented a **Mapper** layer to ensure API responses strictly match the required JSON structure (`_id`, nested date).
+- **Modern ORM**: Integrated **Prisma** for type-safe database access and migrations with PostgreSQL.
 - **Seed Script**: Automated database population using the provided example data.
-- **Clean Architecture**: Separation of concerns with Routes, Controllers, and Services.
+- **Clean Architecture**: Separation of concerns with Routes, Controllers, Middlewares, and Schemas.
 
 ## 🛠 Tech Stack
 
@@ -18,7 +20,7 @@ A robust RESTful API for managing a book collection, built with **Node.js**, **E
 - **Database**: PostgreSQL
 - **ORM**: Prisma
 - **Validation**: Zod
-- **Security & Logging**: Helmet, Morgan, CORS
+- **Security & Logging**: Helmet, CORS, Express-Rate-Limit, Morgan
 
 ## 📋 Prerequisites
 
@@ -87,6 +89,14 @@ npm start
   "status": "PUBLISH"
 }
 ```
+
+## 📐 Data Architecture & Compliance
+
+To strictly adhere to the provided task requirements, the API implements:
+- **Identifier Mapping**: Internal database `id` is automatically mapped to `_id` in all responses.
+- **Flexible Date Ingestion**: The API accepts `publishedDate` as both a standard ISO string and the nested `{ date: "..." }` object format used in the example data.
+- **Nested Response Formatting**: Dates are returned in the requested nested object structure using a dedicated Mapper layer.
+- **Singleton Database Client**: Optimized Prisma connection handling to prevent resource leaks during development.
 
 ## 🧪 Testing with curl
 
