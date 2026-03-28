@@ -1,11 +1,12 @@
 import { Request, Response } from 'express';
 import { db } from '../utils/db.server.js';
+import { mapBookToResponse, mapBooksToResponse } from '../utils/mapper.js';
 
 export const getAllBooks = async (req: Request, res: Response) => {
   const books = await db.book.findMany({
     orderBy: { createdAt: 'desc' },
   });
-  res.json(books);
+  res.json(mapBooksToResponse(books));
 };
 
 export const getBookById = async (req: Request, res: Response) => {
@@ -18,7 +19,7 @@ export const getBookById = async (req: Request, res: Response) => {
     return res.status(404).json({ error: 'Book not found' });
   }
 
-  res.json(book);
+  res.json(mapBookToResponse(book));
 };
 
 export const createBook = async (req: Request, res: Response) => {
@@ -37,7 +38,7 @@ export const createBook = async (req: Request, res: Response) => {
     data: {
       title,
       pageCount,
-      publishedDate: publishedDate ? new Date(publishedDate) : null,
+      publishedDate,
       thumbnailUrl,
       shortDescription,
       longDescription,
@@ -46,7 +47,7 @@ export const createBook = async (req: Request, res: Response) => {
     },
   });
 
-  res.status(201).json(newBook);
+  res.status(201).json(mapBookToResponse(newBook));
 };
 
 export const updateBook = async (req: Request, res: Response) => {
@@ -67,7 +68,7 @@ export const updateBook = async (req: Request, res: Response) => {
     data: {
       title,
       pageCount,
-      publishedDate: publishedDate ? new Date(publishedDate) : null,
+      publishedDate,
       thumbnailUrl,
       shortDescription,
       longDescription,
@@ -76,7 +77,7 @@ export const updateBook = async (req: Request, res: Response) => {
     },
   });
 
-  res.json(updatedBook);
+  res.json(mapBookToResponse(updatedBook));
 };
 
 export const deleteBook = async (req: Request, res: Response) => {
